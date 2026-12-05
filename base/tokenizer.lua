@@ -197,6 +197,7 @@ function Tokenizer:parseQuoteString()
 					r:mustbe'^}'
 
 					-- hmm, needs bit library or bit operations, which should only be present in version >= 5.3 anyways so ...
+					-- I want to switch this to bit operations but then I'd have to conditionally-load the code when version >= 5.1 ... it's easier to just leave in bit here ...
 					local bit = bit or bit32 or require 'bit'
 					if code < 0x80 then
 						s = s..string.char(code)	-- 0xxxxxxx
